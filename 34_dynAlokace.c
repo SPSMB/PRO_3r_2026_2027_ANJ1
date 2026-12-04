@@ -47,13 +47,45 @@ int incializacePole(int ** pole, int * velikost){
 	return 0;
 }
 
+void pridejCisla(int ** starePole, int * staraVel){
+	
+	int pridano = 0;
+	printf("Kolik dalsich prvku? ");
+	scanf("%d", &pridano);
+	int novaVel = *staraVel + pridano;
+	
+	printf("Alokuji nove pole o delce %d.\n", novaVel);
+	int * novePole = realloc(*starePole, novaVel*sizeof(int));
+	
+	if(novePole != NULL){
+		printf("Zadejte dalsi prvky: ");
+		for(int i = *staraVel; i < novaVel; i++){
+			scanf("%d", &(novePole[i]));
+		}
+		*starePole = novePole;
+		*staraVel = novaVel;
+	} else {
+		free(*starePole);
+		printf("Alokace se nezdarila.\n");
+		exit(1);
+	}
+	
+}
+
+void vypisPole(int * pole, int vel){
+	for(int i = 0; i < vel; i++){
+		printf("%d ", pole[i]);
+	}
+	printf("\n");
+}
+
 int main(){
 	
 	int * pole = NULL; // pole na cisla - nevime, jak velke
 	int velikost = 0; // velikost pole
 
-	/*printf("Hodnota pole: %p\n", pole);*/
-	/*printf("Adresa pole:  %p\n", &pole);*/
+	printf("Hodnota pole: %p\n", pole);
+	printf("Adresa pole:  %p\n", &pole);
 	incializacePole(&pole, &velikost);
 	
 	while(1){
@@ -62,22 +94,20 @@ int main(){
 		while(getchar()!='\n'); /* cisteni vstupu */
 		scanf("%c", &vstup);
 		if(vstup == 'P'){
-			/*pridejCisla();*/
-			printf("To zatim nefunguje.\n");
+			pridejCisla(&pole, &velikost);
 		} else if(vstup == 'H'){
 			vyhledavaniCisla(pole, velikost);
 		} else if(vstup == 'V'){
-			/*vypisPole();*/
-			printf("To zatim nefunguje.\n");
+			vypisPole(pole, velikost);
 		} else if(vstup == 'K'){
 			break;
 		} else {
 			printf("Zadejte spravne pismeno.\n");
 		}
 	}
-	/*printf("Hodnota pole: %p\n", pole);*/
-	/*printf("Adresa pole:  %p\n", &pole);*/
-	/*printf("Velikost:     %d\n", velikost);*/
+	printf("Hodnota pole: %p\n", pole);
+	printf("Adresa pole:  %p\n", &pole);
+	printf("Velikost:     %d\n", velikost);
 	
 	
 	free(pole);
