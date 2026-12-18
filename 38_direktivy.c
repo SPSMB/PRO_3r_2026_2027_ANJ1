@@ -2,9 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAGIC(a,b)  { (a ^= b); (b ^= a); (a ^= b); }
+#define MAGIC(a,b)  { (a ^= b); \
+					  (b ^= a); \
+					  (a ^= b); }
 
-#include "37_direktivy_data.c"
+#include "38_direktivy_data.c"
 
 
 int main(){
